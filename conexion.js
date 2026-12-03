@@ -1,7 +1,14 @@
 const mysql = require('mysql2/promise');
-require('dotenv').config();
+if (!process.env.RENDER && !process.env.RAILWAY_ENVIRONMENT) {
+  require('dotenv').config();
+}
 
-const urlConexion = process.env.MYSQL_URL || process.env.DB_URL;
+const tieneVariablesSeparadas =
+  Boolean(process.env.DB_HOST) ||
+  Boolean(process.env.MYSQLHOST);
+const urlConexion = tieneVariablesSeparadas
+  ? null
+  : (process.env.DB_URL || process.env.MYSQL_URL);
 let datosUrl = null;
 
 if (urlConexion) {
@@ -10,6 +17,10 @@ if (urlConexion) {
   } catch (error) {
     console.error('La URL de MySQL configurada no tiene un formato válido.');
   }
+}
+
+if (!urlConexion && !process.env.MYSQLHOST && !process.env.DB_HOST) {
+  console.warn('Atención: no hay variables de conexión MySQL configuradas.');
 }
 
 const conexion = mysql.createPool({
