@@ -67,11 +67,18 @@ LibreriaIndependiente/
    DB_HOST=localhost
    DB_USER=root
    DB_PASSWORD=
+   DB_PORT=3306
    DB_NAME=libreria_independiente
    PORT=3000
    ```
 
    `.env` está excluido mediante `.gitignore`.
+
+   En Railway, las variables `MYSQLHOST`, `MYSQLPORT`, `MYSQLUSER`,
+   `MYSQLPASSWORD` y `MYSQLDATABASE` se pueden usar directamente.
+   También se pueden declarar aliases `DB_HOST`, `DB_PORT`, `DB_USER`,
+   `DB_PASSWORD` y `DB_NAME`; la conexión acepta ambos formatos. No copies
+   valores reales al código ni al repositorio.
 
 5. Inicia el servidor:
 
