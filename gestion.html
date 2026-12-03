@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Administra el catálogo de libros de Casa de Tinta.">
+    <meta name="theme-color" content="#f7f4ed">
+    <title>Gestión de libros | Casa de Tinta</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/sitio.js" defer></script>
+    <script src="js/libros.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Casa de Tinta, ir al inicio">
+          <span class="brand-mark" aria-hidden="true">ct.</span><span class="brand-name">casa de <strong>tinta</strong><small>librería independiente</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="sr-only">Abrir menú de navegación</span><span class="menu-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
+          <a href="index.html">Inicio</a>
+          <a href="nosotros.html">Nosotros</a>
+          <a href="menu.html">Libros</a>
+          <a href="promociones.html">Promociones</a>
+          <a href="contacto.html">Contacto</a>
+          <a class="active" aria-current="page" href="gestion.html">Gestión</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Activar modo oscuro" title="Cambiar tema">
+          <span aria-hidden="true">◐</span>
+        </button>
+      </div>
+    </header>
+    <main id="contenido">
+      <section class="page-hero page-hero-short">
+        <p class="eyebrow">Casa de Tinta · Administración</p>
+        <h1>Un catálogo vivo,<br><em>libro a libro.</em></h1>
+        <p>Registra, consulta y actualiza los títulos que forman parte de nuestra librería.</p>
+      </section>
+      <section class="section management-section">
+        <div class="management-heading">
+          <div>
+            <p class="eyebrow">Añade una nueva historia</p>
+            <h2>Datos del <em>libro.</em></h2>
+          </div>
+        </div>
+        <form class="management-form" id="formulario-libro" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="titulo">Título</label>
+              <input id="titulo" name="titulo" type="text" maxlength="150" required>
+            </div>
+            <div class="form-field">
+              <label for="autor">Autor</label>
+              <input id="autor" name="autor" type="text" maxlength="100" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="editorial">Editorial</label>
+              <input id="editorial" name="editorial" type="text" maxlength="100" required>
+            </div>
+            <div class="form-field">
+              <label for="anio">Año de publicación</label>
+              <input id="anio" name="anio" type="number" min="1" max="2026" step="1" required>
+            </div>
+          </div>
+          <div class="form-field management-stock">
+            <label for="ejemplares">Número de ejemplares</label>
+            <input id="ejemplares" name="ejemplares" type="number" min="0" step="1" required>
+          </div>
+          <div class="management-actions">
+            <button class="button button-dark" id="registrar-libro" type="submit">Registrar libro</button>
+            <button class="button button-dark" id="actualizar-libro" type="button" hidden>Actualizar libro</button>
+            <button class="button button-outline" id="cancelar-edicion" type="button" hidden>Cancelar edición</button>
+            <button class="button button-outline" id="limpiar-formulario" type="button">Limpiar formulario</button>
+          </div>
+        </form>
+        <p class="form-status management-message" id="mensaje-libros" role="status" aria-live="polite"></p>
+      </section>
+      <section class="section management-list">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Inventario de Casa de Tinta</p>
+            <h2>Libros <em>registrados.</em></h2>
+          </div>
+        </div>
+        <form class="book-search" id="formulario-busqueda">
+          <div class="form-field">
+            <label for="buscar-id">Buscar libro por identificador</label>
+            <input id="buscar-id" name="id" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej. 1">
+          </div>
+          <button class="button button-dark" type="submit">Buscar libro</button>
+          <button class="button button-outline" id="limpiar-busqueda" type="button">Mostrar todos</button>
+        </form>
+        <div class="table-scroll">
+          <table class="books-table">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Título</th>
+                <th scope="col">Autor</th>
+                <th scope="col">Editorial</th>
+                <th scope="col">Año</th>
+                <th scope="col">Ejemplares</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-libros">
+              <tr><td class="table-message" colspan="7">Cargando libros...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand brand-footer" href="index.html">
+          <span class="brand-mark" aria-hidden="true">ct.</span><span class="brand-name">casa de <strong>tinta</strong><small>librería independiente</small></span>
+        </a>
+        <p>Un libro puede cambiarte el día.<br>Una librería, muchas historias.</p>
+        <div class="footer-links">
+          <a href="menu.html">Libros</a>
+          <a href="gestion.html">Gestión de libros</a>
+          <a href="contacto.html">Contacto</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Casa de Tinta. Hecho para quienes leen.</span><span>Av. de los Lectores 123 · Centro</span>
+      </div>
+    </footer>
+  </body>
+</html>

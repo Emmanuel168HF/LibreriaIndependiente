@@ -1,0 +1,199 @@
+/* Colores generales del tema claro. */
+:root {
+  color-scheme: light;
+  --bg: #faf9f7;
+  --surface: #fff;
+  --soft: #f2f1ec;
+  --text: #303832;
+  --muted: #6d746f;
+  --green: #596e5d;
+  --accent: #987965;
+  --border: #e6e4de;
+}
+
+/* Colores alternativos para el modo oscuro. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #202521;
+  --surface: #292f2b;
+  --soft: #2c322e;
+  --text: #f0efe9;
+  --muted: #bec4bd;
+  --green: #a8b8aa;
+  --accent: #c1a18c;
+  --border: #424a44;
+}
+
+/* Reglas base para todos los elementos. */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Arial, sans-serif; }
+img { display: block; max-width: 100%; }
+a { color: var(--green); }
+a:hover { color: var(--text); }
+button, input, select, textarea { font: inherit; }
+
+/* Tipografía, espacios y foco accesible. */
+h1, h2 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; }
+h1 { margin: 8px 0 16px; font-size: clamp(2rem, 4vw, 3rem); }
+h2 { margin: 0 0 16px; font-size: clamp(1.5rem, 3vw, 2rem); }
+h1 em, h2 em { color: var(--accent); font-style: normal; }
+p { margin: 0 0 16px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.skip-link, .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+.skip-link:focus { z-index: 20; width: auto; height: auto; padding: 10px; background: var(--surface); clip: auto; }
+
+/* Ancho general del contenido. */
+.header-inner, .hero, .section { width: min(1100px, 90%); margin-inline: auto; }
+.section { padding: 44px 0; }
+
+/* Encabezado, marca y navegación. */
+.site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border); background: var(--bg); }
+.header-inner { display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; color: var(--text); text-decoration: none; }
+.brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: var(--green); color: var(--bg); font: bold italic 20px Georgia, serif; }
+.brand-name { font: 16px Georgia, serif; }
+.brand-name small { display: block; color: var(--muted); font: bold 9px Arial, sans-serif; text-transform: uppercase; }
+.primary-nav { display: flex; gap: 20px; }
+.primary-nav a { color: var(--muted); text-decoration: none; }
+.primary-nav a:hover, .primary-nav a.active { color: var(--green); text-decoration: underline; text-underline-offset: 5px; }
+.theme-toggle, .menu-toggle { width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; }
+.menu-toggle { display: none; }
+.menu-icon, .menu-icon::before, .menu-icon::after { display: block; width: 18px; height: 2px; background: currentColor; }
+.menu-icon { position: relative; margin: auto; }
+.menu-icon::before, .menu-icon::after { position: absolute; left: 0; content: ""; }
+.menu-icon::before { top: -6px; }
+.menu-icon::after { top: 6px; }
+
+/* Portada y textos de presentación. */
+.eyebrow, .book-category { color: var(--green); font-size: .78rem; font-weight: 700; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 36px; padding: 56px 0; }
+.hero h1 { max-width: 570px; }
+.hero-description, .story-body, .page-hero > p:not(.eyebrow), .catalog-intro > p:not(.eyebrow) { color: var(--muted); }
+.hero-image { width: 100%; height: 350px; border-radius: 5px; object-fit: cover; }
+.image-sticker, .image-caption, .hero-note, .welcome-band, .offer-decoration { display: none; }
+
+/* Enlaces de acción y botones. */
+.button-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 20px; }
+.button { display: inline-block; padding: 10px 16px; border: 1px solid var(--border); border-radius: 4px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.button-dark, .feature-copy .button-light, .catalog-aside .button-light, .newsletter-banner .button-light { border-color: var(--green); background: var(--green); color: var(--bg); }
+.button-light, .button-outline { background: var(--surface); color: var(--green); }
+.text-link { font-weight: 700; }
+
+/* Títulos de sección y libros destacados. */
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.section-heading h2 { margin: 0; }
+.book-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.book-cover { display: flex; aspect-ratio: 3 / 4; flex-direction: column; align-items: center; justify-content: space-between; padding: 16px 10px; border-radius: 3px; color: white; text-align: center; text-decoration: none; }
+.cover-terracotta, .cover-blue, .cover-green, .cover-yellow, .cover-lilac, .cover-ink { background: #718077; }
+.cover-label, .cover-author { font-size: .75rem; }
+.cover-title { font: bold 1.1rem Georgia, serif; }
+
+/* Sección destacada y galería de imágenes. */
+.feature-section { display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: var(--soft); }
+.feature-image img { width: 100%; height: 300px; object-fit: cover; }
+.feature-copy { padding: 30px; }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.gallery-item { height: 180px; margin: 0; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Historia, eventos, catálogo y promociones. */
+.event-section, .story-section, .catalog-section, .contact-section { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.event-card, .offer-card, .contact-form-wrap, .values-grid article { padding: 18px; border: 1px solid var(--border); background: var(--surface); }
+.event-card { display: flex; gap: 16px; }
+.event-date, .agenda-date { color: var(--accent); text-align: center; }
+.event-date strong, .agenda-date strong { display: block; font: 34px Georgia, serif; }
+.page-hero, .values-section { padding: 40px 5%; background: var(--soft); }
+.page-hero h1 { margin: 8px 0; }
+.page-hero > img { width: 100%; max-width: 600px; max-height: 280px; margin-top: 16px; object-fit: cover; }
+.values-grid, .offer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.contact-item > span { color: var(--accent); }
+.quote-band { padding: 30px 5%; background: var(--soft); text-align: center; }
+.quote-band p { font: italic 1.3rem Georgia, serif; }
+.join-section { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.catalog-section { grid-template-columns: minmax(190px, .75fr) 2fr; }
+.catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.catalog-aside, .newsletter-banner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 5%; background: var(--soft); }
+.catalog-aside > div { flex: 1; }
+.agenda-row { display: grid; grid-template-columns: 55px 1fr auto; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--border); }
+.agenda-row h3 { margin: 4px 0; }
+.agenda-row > div > p:last-child, .newsletter-banner > p { color: var(--muted); }
+.contact-section { grid-template-columns: .9fr 1.1fr; }
+.contact-item { display: grid; grid-template-columns: 30px 1fr; gap: 10px; margin: 18px 0; }
+.contact-item p { margin: 4px 0 8px; color: var(--muted); }
+.contact-note { padding: 12px; background: var(--soft); }
+.catalog-message { grid-column: 1 / -1; color: var(--muted); }
+.catalog-error { color: #a33b32; }
+
+/* Administración de libros dentro de la identidad de Casa de Tinta. */
+.management-section { max-width: 900px; }
+.management-heading { margin-bottom: 20px; }
+.management-heading h2 { margin-bottom: 0; }
+.management-form, .management-form .form-field { display: grid; gap: 12px; }
+.management-form { padding: 22px; border: 1px solid var(--border); background: var(--surface); }
+.management-form .form-row { gap: 18px; }
+.management-form input, .book-search input { width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--text); }
+.management-stock { max-width: 50%; }
+.management-actions, .book-search { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.management-message { min-height: 1.6em; margin: 14px 0 0; }
+.management-message.is-visible { padding: 10px 12px; border: 1px solid var(--border); background: var(--soft); }
+.management-message.is-error { color: #a33b32; }
+.management-list { width: min(1200px, 94%); }
+.book-search { margin: 0 0 18px; }
+.book-search .form-field { min-width: min(260px, 100%); }
+.book-search .button { min-height: 44px; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--border); background: var(--surface); }
+.books-table { width: 100%; border-collapse: collapse; text-align: left; }
+.books-table th, .books-table td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.books-table th { background: var(--soft); color: var(--green); font-size: .9rem; }
+.books-table tbody tr:last-child td { border-bottom: 0; }
+.table-message { color: var(--muted); text-align: center; }
+.actions-cell { min-width: 170px; }
+.table-action { margin: 0 6px 6px 0; padding: 6px 9px; font-size: .88rem; }
+.button[hidden] { display: none; }
+
+/* Formulario de contacto. */
+.contact-form, .form-field { display: grid; gap: 8px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-field label, .form-consent label { font-size: .92rem; font-weight: 700; }
+.form-field input, .form-field select, .form-field textarea { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--text); }
+.form-field textarea { resize: vertical; }
+.form-consent { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 14px; }
+.form-consent input { width: 18px; height: 18px; flex: 0 0 auto; margin: 3px 0 0; accent-color: var(--green); }
+.form-status { color: var(--green); font-weight: 700; }
+.form-disclaimer { color: var(--muted); font-size: .82rem; }
+
+/* Pie de página. */
+.site-footer { margin-top: 28px; padding: 28px 5% 16px; background: var(--soft); }
+.footer-main, .footer-bottom { display: flex; justify-content: space-between; gap: 20px; }
+.footer-main { flex-wrap: wrap; }
+.footer-main > p, .footer-bottom { color: var(--muted); }
+.footer-links { display: flex; flex-direction: column; }
+.footer-bottom { flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--border); font-size: .82rem; }
+
+/* Ajustes para pantallas pequeñas. */
+@media (max-width: 760px) {
+  .menu-toggle { display: block; order: 2; }
+  .theme-toggle { order: 3; }
+  .primary-nav { position: absolute; top: 63px; right: 0; left: 0; display: none; flex-direction: column; gap: 0; padding: 8px 5% 14px; border-bottom: 1px solid var(--border); background: var(--bg); }
+  .primary-nav a { padding: 9px 0; }
+  .primary-nav.is-open { display: flex; }
+  .hero, .feature-section, .event-section, .story-section, .catalog-section, .contact-section { grid-template-columns: 1fr; }
+  .hero { gap: 24px; padding: 36px 0; }
+  .hero-image { height: 250px; }
+  .section { padding: 36px 0; }
+  .book-grid, .catalog-grid, .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .feature-image img { height: 230px; }
+  .feature-copy { padding: 24px 5%; }
+  .gallery-item { height: 160px; }
+  .values-grid, .offer-grid { grid-template-columns: 1fr; }
+  .catalog-aside, .newsletter-banner, .join-section { align-items: flex-start; flex-direction: column; }
+  .agenda-row { grid-template-columns: 45px 1fr; gap: 8px 12px; }
+  .agenda-row .button { grid-column: 2; justify-self: start; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .management-form { padding: 16px; }
+  .management-stock { max-width: none; }
+  .management-actions > .button { width: 100%; text-align: center; }
+  .book-search { align-items: stretch; flex-direction: column; }
+  .book-search .button { width: 100%; text-align: center; }
+  .footer-main, .footer-bottom { flex-direction: column; }
+}

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Visita, llama o escribe a Casa de Tinta. Estamos en Av. de los Lectores 123, Centro.">
+    <meta name="theme-color" content="#f7f4ed">
+    <title>Contacto | Casa de Tinta</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/sitio.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">
+      Saltar al contenido
+    </a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Casa de Tinta, ir al inicio">
+          <span class="brand-mark" aria-hidden="true">ct.</span><span class="brand-name">casa de <strong>tinta</strong><small>librería independiente</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="sr-only">Abrir menú de navegación</span><span class="menu-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
+          <a href="index.html">
+            Inicio
+          </a>
+          <a href="nosotros.html">
+            Nosotros
+          </a>
+          <a href="menu.html">
+            Libros
+          </a>
+          <a href="promociones.html">
+            Promociones
+          </a>
+          <a class="active" aria-current="page" href="contacto.html">
+            Contacto
+          </a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Activar modo oscuro" title="Cambiar tema">
+          <span aria-hidden="true">◐</span>
+        </button>
+      </div>
+    </header>
+    <main id="contenido">
+      <section class="page-hero page-hero-short">
+        <p class="eyebrow">
+          Estamos para ayudarte
+        </p>
+        <h1>
+          Nos encantará<br><em>saber de ti.</em>
+        </h1>
+        <p>
+          ¿Buscas un libro, quieres participar en una actividad o solo pasar a saludar? Nuestra puerta está abierta.
+        </p>
+      </section>
+      <section class="section contact-section">
+        <div class="contact-details">
+          <p class="eyebrow">
+            Pasa cuando quieras
+          </p>
+          <h2>
+            Ven a la <em>librería.</em>
+          </h2>
+          <div class="contact-item">
+            <span aria-hidden="true">⌖</span>
+            <div>
+              <h3>
+                Dirección
+              </h3>
+              <p>
+                Av. de los Lectores 123<br>Centro, Ciudad
+              </p>
+              <a href="https://maps.google.com/?q=Av.+de+los+Lectores+123" target="_blank" rel="noopener noreferrer">
+                Abrir mapa <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span aria-hidden="true">◷</span>
+            <div>
+              <h3>
+                Horario
+              </h3>
+              <p>
+                Martes a sábado<br>10:00 a 19:00 h
+              </p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span aria-hidden="true">✆</span>
+            <div>
+              <h3>
+                Teléfono
+              </h3>
+              <a href="tel:+525555501234">
+                +52 55 5555 01234
+              </a>
+              <p>
+                También puedes escribirnos por teléfono.
+              </p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span aria-hidden="true">✉</span>
+            <div>
+              <h3>
+                Correo
+              </h3>
+              <a href="mailto:hola@casadetinta.example">
+                hola@casadetinta.example
+              </a>
+            </div>
+          </div>
+          <aside class="contact-note">
+            <strong>Un aviso para tu visita</strong>
+            <p>
+              La dirección, teléfono y correo son datos de ejemplo para este proyecto académico.
+            </p>
+          </aside>
+        </div>
+        <div class="contact-form-wrap">
+          <p class="eyebrow">
+            Cuéntanos qué necesitas
+          </p>
+          <h2>
+            Te leemos <em>con gusto.</em>
+          </h2>
+          <form class="contact-form" id="contact-form">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="¿Cómo te llamas?" required minlength="2">
+              </div>
+              <div class="form-field">
+                <label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" autocomplete="email" placeholder="tu@correo.com" required>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="motivo">¿Sobre qué nos escribes?</label><select id="motivo" name="motivo" required><option value="" selected disabled>Elige una opción</option><option>Busco un libro</option><option>Quiero asistir a una actividad</option><option>Consulta general</option><option>Otro</option></select>
+            </div>
+            <div class="form-field">
+              <label for="mensaje">Tu mensaje</label><textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe aquí tu mensaje..." required minlength="10"></textarea>
+            </div>
+            <div class="form-consent">
+              <input id="privacidad" name="privacidad" type="checkbox" required><label for="privacidad">Acepto que Casa de Tinta use estos datos para responder a mi mensaje.</label>
+            </div>
+            <button class="button button-dark" type="submit">
+              Enviar mensaje <span aria-hidden="true">↗</span>
+            </button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite">
+            </p>
+            <p class="form-disclaimer">
+              Formulario demostrativo: tus datos no se envían ni se almacenan.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand brand-footer" href="index.html">
+          <span class="brand-mark" aria-hidden="true">ct.</span><span class="brand-name">casa de <strong>tinta</strong><small>librería independiente</small></span>
+        </a>
+        <p>
+          Un libro puede cambiarte el día.<br>Una librería, muchas historias.
+        </p>
+        <div class="footer-links">
+          <a href="menu.html">
+            Libros
+          </a>
+          <a href="promociones.html">
+            Agenda y promociones
+          </a>
+          <a href="contacto.html">
+            Contacto
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Casa de Tinta. Hecho para quienes leen.</span><span>Av. de los Lectores 123 · Centro</span>
+      </div>
+    </footer>
+  </body>
+</html>

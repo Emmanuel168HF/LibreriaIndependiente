@@ -1,0 +1,15 @@
+{
+  "name": "casa-de-tinta",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio Casa de Tinta con catálogo y administración de libros conectados a MySQL.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.12.0"
+  }
+}
