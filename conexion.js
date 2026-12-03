@@ -1,12 +1,23 @@
 const mysql = require('mysql2/promise');
 require('dotenv').config();
 
+const urlConexion = process.env.MYSQL_URL || process.env.DB_URL;
+let datosUrl = null;
+
+if (urlConexion) {
+  try {
+    datosUrl = new URL(urlConexion);
+  } catch (error) {
+    console.error('La URL de MySQL configurada no tiene un formato válido.');
+  }
+}
+
 const conexion = mysql.createPool({
-  host: process.env.DB_HOST || process.env.MYSQLHOST,
-  port: Number(process.env.DB_PORT || process.env.MYSQLPORT || 3306),
-  user: process.env.DB_USER || process.env.MYSQLUSER,
-  password: process.env.DB_PASSWORD || process.env.MYSQLPASSWORD,
-  database: process.env.DB_NAME || process.env.MYSQLDATABASE || 'libreria_independiente',
+  host: datosUrl?.hostname || process.env.MYSQLHOST || process.env.DB_HOST,
+  port: datosUrl ? Number(datosUrl.port || 3306) : Number(process.env.MYSQLPORT || process.env.DB_PORT || 3306),
+  user: datosUrl ? decodeURIComponent(datosUrl.username) : (process.env.MYSQLUSER || process.env.DB_USER),
+  password: datosUrl ? decodeURIComponent(datosUrl.password) : (process.env.MYSQLPASSWORD || process.env.DB_PASSWORD),
+  database: datosUrl ? decodeURIComponent(datosUrl.pathname.replace(/^\/+/, '')) : (process.env.MYSQLDATABASE || process.env.DB_NAME || 'libreria_independiente'),
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0
