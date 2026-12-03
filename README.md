@@ -69,6 +69,7 @@ LibreriaIndependiente/
    DB_PASSWORD=
    DB_PORT=3306
    DB_NAME=libreria_independiente
+   DB_SSL=false
    PORT=3000
    ```
 
@@ -79,6 +80,12 @@ LibreriaIndependiente/
    También se pueden declarar aliases `DB_HOST`, `DB_PORT`, `DB_USER`,
    `DB_PASSWORD` y `DB_NAME`; la conexión acepta ambos formatos. No copies
    valores reales al código ni al repositorio.
+
+   Para una conexión remota MySQL 8 que exige `caching_sha2_password`,
+   configura `DB_SSL=true` en el proveedor. La conexión valida el certificado
+   TLS; si el proveedor usa una CA privada, configura además `DB_SSL_CA` con
+   el certificado CA PEM correspondiente. No actives la recuperación no
+   verificada de claves RSA como sustituto de TLS.
 
 5. Inicia el servidor:
 

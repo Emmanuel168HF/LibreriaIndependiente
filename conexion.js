@@ -10,6 +10,8 @@ const urlConexion = tieneVariablesSeparadas
   ? null
   : (process.env.DB_URL || process.env.MYSQL_URL);
 let datosUrl = null;
+const usarTls = process.env.DB_SSL === 'true' || process.env.MYSQL_SSL === 'true';
+const certificadoCa = process.env.DB_SSL_CA || process.env.MYSQL_SSL_CA;
 
 if (urlConexion) {
   try {
@@ -29,6 +31,12 @@ const conexion = mysql.createPool({
   user: datosUrl ? decodeURIComponent(datosUrl.username) : (process.env.MYSQLUSER || process.env.DB_USER),
   password: datosUrl ? decodeURIComponent(datosUrl.password) : (process.env.MYSQLPASSWORD || process.env.DB_PASSWORD),
   database: datosUrl ? decodeURIComponent(datosUrl.pathname.replace(/^\/+/, '')) : (process.env.MYSQLDATABASE || process.env.DB_NAME || 'libreria_independiente'),
+  ssl: usarTls
+    ? {
+        rejectUnauthorized: true,
+        ...(certificadoCa ? { ca: certificadoCa.replace(/\\n/g, '\n') } : {})
+      }
+    : undefined,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0
